@@ -23,7 +23,7 @@
 <header>
   <div style="position:absolute;left:20px;top:15px;">
     <div style="display:inline-block;background:#0b5fff;color:#fff;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,0.25);">
-      Atualizado: <strong>24/03/2026</strong>
+      Atualizado: <strong>14/01/2026</strong>
     </div>
   </div>
 
@@ -162,6 +162,10 @@
 <div class="card" data-text="reiniciar crm manual glassfish start-domain stop-domain agro asadmin" onclick="openDetail('d28')">
   <h3>CRM – Reiniciar Manualmente</h3>
   <p>Comandos para iniciar e parar o domínio do CRM via asadmin.</p>
+</div>
+<div class="card" data-text="cancelamento boleto banco de dados fincobrancacab status 3 codsituacao 9 excluir boletodet" onclick="openDetail('d29')">
+  <h3>Cancelamento de boleto via Banco de Dados</h3>
+  <p>Procedimento manual para cancelar boletos e limpar registros via banco.</p>
 </div>
 
 
@@ -398,7 +402,17 @@ d25:`<h2>Orion – Usuário e senha padrão</h2>
        <li>Para parar o serviço, digite: <br><code>stop-domain agro</code></li>
        <li>Para iniciar o serviço, digite: <br><code>start-domain agro</code></li>
      </ol>
-     <p><strong>Nota:</strong> Certifique-se de executar o asadmin como administrador se o sistema solicitar permissões.</p>`
+     <p><strong>Nota:</strong> Certifique-se de executar o asadmin como administrador se o sistema solicitar permissões.</p>`,
+	 d29:`<h2>Cancelamento de boleto via Banco de Dados</h2>
+     <p>Para realizar o cancelamento manual de um boleto diretamente no banco de dados, siga as instruções abaixo:</p>
+     <ol>
+       <li>Acesse a tabela <strong>FINCOBRANCACAB</strong>;</li>
+       <li>Localize o boleto desejado e altere o campo <strong>STATUS</strong> para <strong>3</strong>;</li>
+       <li>Na mesma tabela (<strong>FINCOBRANCACAB</strong>), altere o campo <strong>CODSITUACAO</strong> para <strong>9</strong>;</li>
+       <li>Após essas alterações, localize e <strong>exclua</strong> o registro correspondente na tabela <strong>BOLETODET</strong>;</li>
+       <li>Valide no sistema se o boleto consta como cancelado.</li>
+     </ol>
+     <p style="color:red;"><strong>Atenção:</strong> Realize um backup ou certifique-se de usar filtros (WHERE) adequados antes de executar comandos de UPDATE ou DELETE no banco de dados.</p>`
 
 
 
