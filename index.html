@@ -167,7 +167,30 @@
   <h3>Cancelamento de boleto via Banco de Dados</h3>
   <p>Procedimento manual para cancelar boletos e limpar registros via banco.</p>
 </div>
-
+<div class="card" data-text="nota fiscal quantidade valor duplicado unidade item nfe nfce apenas embalagem tributação" onclick="openDetail('d30')">
+  <h3>NF – Quantidade ou valor duplicado na nota</h3>
+  <p>Como corrigir itens que saem com valores ou quantidades dobradas no XML/DANFE.</p>
+</div>
+<div class="card" data-text="alterar logo relatórios logomarca imagem empresas filiais cadastro" onclick="openDetail('d31')">
+  <h3>Como alterar a logo nos relatórios</h3>
+  <p>Passo a passo para atualizar a logomarca da empresa exibida nos relatórios.</p>
+</div>
+<div class="card" data-text="remover nome cientifico cadastro defensivo agrotoxico complemento banco de dados update" onclick="openDetail('d32')">
+  <h3>REAG - Remover Nome Científico do cadastro de defensivo</h3>
+  <p>Procedimento via banco de dados para limpar o nome científico do campo complemento.</p>
+</div>
+<div class="card" data-text="sefaz rejeição nota total nf difere do somatório dos valores imposto soma desconta nada tributação" onclick="openDetail('d33')">
+  <h3>SEFAZ – Rejeição: Total da NF difere do somatório</h3>
+  <p>Como corrigir a divergência de centavos ou valores no total da Nota Fiscal.</p>
+</div>
+<div class="card" data-text="sped efd contribuições incluir cfop arquivo operações fiscais módulo fiscal brinde doações desmarcar" onclick="openDetail('d34')">
+  <h3>SPED EFD Contribuições – Como incluir CFOP no arquivo</h3>
+  <p>Como fazer o CFOP voltar a ser gerado e listado no arquivo do EFD Contribuições.</p>
+</div>
+<div class="card" data-text="item não mostrando botão expandir tela lista preços configurações do agro saldo local est consulta preço sim" onclick="openDetail('d35')">
+  <h3>Lista de Preços – Botão de expandir item sumiu</h3>
+  <p>Como reabilitar a expansão de itens para visualizar saldos e detalhes na consulta de preços.</p>
+</div>
 
 
 
@@ -412,7 +435,76 @@ d25:`<h2>Orion – Usuário e senha padrão</h2>
        <li>Após essas alterações, localize e <strong>exclua</strong> o registro correspondente na tabela <strong>BOLETODET</strong>;</li>
        <li>Valide no sistema se o boleto consta como cancelado.</li>
      </ol>
-     <p style="color:red;"><strong>Atenção:</strong> Realize um backup ou certifique-se de usar filtros (WHERE) adequados antes de executar comandos de UPDATE ou DELETE no banco de dados.</p>`
+     <p style="color:red;"><strong>Atenção:</strong> Realize um backup ou certifique-se de usar filtros (WHERE) adequados antes de executar comandos de UPDATE ou DELETE no banco de dados.</p>`,
+	 d30:`<h2>NF – Quantidade ou valor duplicado na nota</h2>
+     <p>Se ao emitir a Nota Fiscal, um item apresentar a quantidade e o valor duplicados (geralmente visível no XML ou DANFE), realize a seguinte configuração:</p>
+     <ol>
+       <li>Abra o cadastro do <strong>Item</strong> que apresenta o problema;</li>
+       <li>Acesse a aba <strong>10 - NFe-Nfce</strong>;</li>
+       <li>Localize o campo <strong>Unidade do item para NF-E</strong>;</li>
+       <li>Altere a opção para: <strong>2 - Apenas Embalagem de tributação</strong>;</li>
+       <li>Salve a alteração e gere a nota novamente para validar.</li>
+     </ol>`,
+	 d31:`<h2>Como alterar a logo nos relatórios</h2>
+     <p>Para atualizar ou incluir a logomarca da sua empresa que é exibida nos relatórios do sistema, siga o procedimento abaixo:</p>
+     <ol>
+       <li>Acesse o <strong>VIASOFT3C</strong>;</li>
+       <li>No menu superior/lateral, vá em <strong>Configurações</strong>;</li>
+       <li>Acesse a opção <strong>Empresas/Filiais</strong> e depois clique em <strong>Cadastro de Empresas</strong>;</li>
+       <li>Selecione a empresa desejada;</li>
+       <li>Localize o campo destinado à <strong>Logo</strong> (Logomarca);</li>
+       <li>Insira ou altere a imagem com o arquivo da sua empresa;</li>
+       <li>Salve as alterações para que a nova logo seja aplicada aos relatórios.</li>
+     </ol>`,
+	 d32:`<h2>Remover Nome Científico do cadastro de defensivo</h2>
+     <p>Caso seja necessário remover o termo e a informação de "Nome científico" do cadastro de defensivos em lote, o procedimento deve ser feito diretamente no banco de dados.</p>
+     
+     <h3>Instruções para Execução:</h3>
+     <ol>
+       <li>Abra o gerenciador do seu banco de dados;</li>
+       <li>Execute o comando SQL abaixo para realizar a limpeza no campo de complemento dos agrotóxicos:</li>
+     </ol>
+
+     <pre style="background: #f4f4f4; padding: 15px; border-radius: 6px; border: 1px solid #ddd; overflow-x: auto;"><code>UPDATE AGROTOXICO
+SET COMPLEMENTO = REPLACE(COMPLEMENTO, 'Nome científico: ', '')
+WHERE COMPLEMENTO LIKE '%Nome científico:%';</code></pre>,
+
+     <p><strong>O que este comando faz:</strong> Ele varre a tabela <code>AGROTOXICO</code> e, onde encontrar o texto "Nome científico: " dentro do campo <code>COMPLEMENTO</code>, irá substituí-lo por um espaço vazio, removendo a informação.</p>
+     <p style="color:red;"><strong>Atenção:</strong> Por segurança, certifique-se de realizar um backup da tabela antes de aplicar comandos de alteração (UPDATE) diretos no banco de dados.</p>`,
+	 d33:`<h2>SEFAZ – Rejeição: Total da NF difere do somatório</h2>
+     <p>Esse erro ocorre quando a SEFAZ soma os valores dos itens (produtos, ICMS ST, frete, etc.) e o resultado não bate exatamente com o campo do valor total da nota fiscal (geralmente por alguma configuração incorreta de imposto somando ou descontando indevidamente).</p>
+     
+     <h3>Como resolver:</h3>
+     <ol>
+       <li>Acesse o menu <strong>Estoque &gt; Tributação &gt; Imposto</strong>;</li>
+       <li>Localize o imposto que está gerando a divergência na nota;</li>
+       <li>Procure pelo campo <strong>Soma/Desconta no Tot da NF</strong>;</li>
+       <li>Altere o valor deste campo para <strong>NADA</strong>;</li>
+       <li>Salve as alterações, atualize os dados da nota fiscal e tente enviá-la novamente para a SEFAZ.</li>
+     </ol>`,
+	 d34:`<h2>SPED EFD Contribuições – Como incluir CFOP no arquivo</h2>
+     <p>Se um determinado CFOP não está sendo incluído ou gerado no arquivo do EFD Contribuições, isso geralmente ocorre devido a uma marcação de exceção no cadastro do próprio CFOP.</p>
+     
+     <h3>Como resolver:</h3>
+     <ol>
+       <li>Acesse o <strong>Módulo Fiscal</strong>;</li>
+       <li>Vá no menu <strong>Operações Fiscais</strong>;</li>
+       <li>Localize e <strong>edite</strong> o cadastro do CFOP que está apresentando o problema;</li>
+       <li>Procure pela opção <strong>Brinde/Doações</strong>;</li>
+       <li><strong>Desmarque</strong> essa opção;</li>
+       <li>Salve as alterações e gere o arquivo do SPED EFD Contribuições novamente para validar.</li>
+     </ol>`,
+	 d35:`<h2>Lista de Preços – Botão de expandir item sumiu</h2>
+     <p>Se na tela de Lista de Preços o botão de expandir (➕) os itens não estiver aparecendo, impedindo a visualização detalhada, siga o procedimento abaixo para corrigir a configuração:</p>
+     
+     <h3>Como resolver:</h3>
+     <ol>
+       <li>Acesse as <strong>Configurações do Agro</strong>;</li>
+       <li>Procure pela opção <strong>Saldo local est consulta preço</strong>;</li>
+       <li>Altere o valor dessa configuração para <strong>SIM</strong>;</li>
+       <li>Salve as alterações;</li>
+       <li>Feche a tela de lista de preços e abra-a novamente para atualizar e validar o funcionamento do botão.</li>
+     </ol>`
 
 
 
